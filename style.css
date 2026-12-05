@@ -1,0 +1,1425 @@
+/* ===================================================================
+   BHAVYA N — DATA SCIENCE & AI ENGINEER PORTFOLIO
+   Design replication inspired by haute-couture editorial typography
+   =================================================================== */
+
+:root {
+  --bg-color: #F4F2EE;
+  --bg-card: #FFFFFF;
+  --text-primary: #111111;
+  --text-muted: #6E6862;
+  --text-faint: #B5B1AA;
+  --brand-black: #0E0E0E;
+  --border-subtle: rgba(18, 18, 18, 0.08);
+  --watermark-color: rgba(30, 25, 20, 0.085);
+  
+  --font-serif: 'Bodoni Moda', 'Playfair Display', Didot, Georgia, serif;
+  --font-display: 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --header-height: 72px;
+  --bottom-strip-height: 90px;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle Animated Ambient Mesh & Light Effects */
+.ambient-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(230, 224, 215, 0.8) 0%, rgba(244, 242, 238, 0) 70%);
+  animation: orbDrift1 22s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 600px;
+  height: 600px;
+  bottom: 40px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(225, 230, 222, 0.75) 0%, rgba(244, 242, 238, 0) 70%);
+  animation: orbDrift2 26s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 440px;
+  height: 440px;
+  top: 35%;
+  left: 28%;
+  background: radial-gradient(circle, rgba(238, 233, 225, 0.6) 0%, rgba(244, 242, 238, 0) 70%);
+  animation: orbDrift3 28s ease-in-out infinite alternate;
+}
+
+.ambient-light-beam {
+  position: absolute;
+  width: 200%;
+  height: 120px;
+  top: 15%;
+  left: -50%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+  transform: rotate(-18deg);
+  opacity: 0.45;
+  filter: blur(35px);
+  animation: lightBeamShimmer 16s ease-in-out infinite alternate;
+}
+
+@keyframes orbDrift1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, 60px) scale(1.08); }
+}
+
+@keyframes orbDrift2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-50px, -40px) scale(1.1); }
+}
+
+@keyframes orbDrift3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -35px) scale(0.95); }
+}
+
+@keyframes lightBeamShimmer {
+  0% { opacity: 0.25; transform: rotate(-18deg) translateY(-20px); }
+  100% { opacity: 0.55; transform: rotate(-16deg) translateY(30px); }
+}
+
+/* Page Layout Shell */
+.page-container {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==================== 1. TOP NAVIGATION HEADER ==================== */
+.editorial-header {
+  height: var(--header-height);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+  position: relative;
+  /* Animation Step 4: Top nav links fade down smoothly */
+  animation: fadeInDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+/* Top Right Navigation Links: Intro, Projects, Skills, Journey, Contact */
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.top-nav-item {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #55524e;
+  text-decoration: none;
+  letter-spacing: 0.1px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.top-nav-item:hover {
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.top-nav-item.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--text-primary);
+}
+
+/* ==================== 2. MAIN HERO STAGE ==================== */
+.hero-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  padding: 0 48px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Giant Background Watermark Name: Bhavya N appearing prominently as per 1st Picture */
+.hero-watermark {
+  position: absolute;
+  left: 2vw;
+  top: 48%;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  font-family: var(--font-serif);
+  font-size: clamp(7.5rem, 16vw, 18.5rem);
+  font-weight: 800;
+  color: var(--watermark-color);
+  letter-spacing: -1.5px;
+  line-height: 0.9;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  white-space: nowrap;
+  /* Animation Step 1: Grey name comes with bouncy effect + continuous gentle floating drift */
+  animation: bounceInGrey 1.05s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both, watermarkFloat 14s ease-in-out 1.2s infinite alternate;
+}
+
+/* Hero Content Stack: Left-Center Alignment */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  padding-bottom: 16px;
+  max-width: 480px;
+  margin-left: clamp(24px, 7vw, 130px);
+  /* Animation Step 3: Content and name come from bottom/left */
+  animation: slideInFromBottomLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.1s both;
+}
+
+/* Headline Name in High-Contrast Bodoni Editorial Serif */
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 5.5vw, 5.4rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -1.5px;
+  margin-bottom: 10px;
+}
+
+/* Subtitle in Italic Serif Font Directly Below Name */
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: -0.2px;
+  margin-bottom: 18px;
+}
+
+/* Social Icons in Circular White Badges */
+.hero-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.social-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.05);
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.social-icon-btn:hover {
+  background: var(--brand-black);
+  color: #ffffff;
+  border-color: var(--brand-black);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Short Horizontal Rule Line */
+.dash-divider {
+  width: 32px;
+  height: 2px;
+  background-color: var(--text-primary);
+  margin-bottom: 16px;
+  border-radius: 1px;
+}
+
+/* Bio Description Paragraph */
+.hero-bio-desc {
+  font-size: 13.5px;
+  line-height: 1.62;
+  font-weight: 400;
+  color: #3d3b38;
+  letter-spacing: 0.1px;
+  margin-bottom: 22px;
+  max-width: 440px;
+}
+
+/* Lateral Entry Status Pill Badge with Glowing Green Dot */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #E5E9E1;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #223023;
+  letter-spacing: 0.1px;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+  display: inline-block;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.85; }
+}
+
+/* ==================== 3. HERO VISUAL (RIGHT SIDE) ==================== */
+.hero-visual {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: 48vw;
+  max-width: 720px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: visible;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.portrait-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+/* Subtle bottom color on image background matching 1st Picture */
+.portrait-bottom-color {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 160px;
+  background: radial-gradient(ellipse 95% 75% at 75% 95%, rgba(135, 132, 126, 0.38) 0%, rgba(165, 162, 156, 0.22) 42%, rgba(244, 242, 238, 0) 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Portrait Image in Color with little subtle bottom color/fade matching 1st Picture */
+.portrait-img {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-height: calc(100vh - var(--header-height));
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+  user-select: none;
+  pointer-events: auto;
+  filter: contrast(1.06) brightness(1.02);
+  /* Little subtle bottom color transition matching 1st Picture */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.45) 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.45) 94%, transparent 100%);
+  /* Animation Step 2: Image from right end of screen with transition fade effect */
+  animation: slideInFromRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+/* ==================== 4. BOTTOM FOOTER STRIP (furthermore > + 4 CARDS) ==================== */
+.editorial-bottom-strip {
+  height: var(--bottom-strip-height);
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  background-color: rgba(14, 14, 14, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 20;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  /* Animation Step 4: Bottom strip slides in smoothly */
+  animation: slideInBottomZone 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
+}
+
+/* Left "furthermore >" Action Button */
+.furthermore-btn {
+  padding: 0 36px;
+  background: var(--brand-black);
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.furthermore-btn:hover {
+  background-color: #1a1a1a;
+}
+
+.furthermore-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+.furthermore-arrow {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 16px;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.furthermore-btn:hover .furthermore-arrow {
+  transform: translateX(4px);
+}
+
+/* Carousel Strip Container */
+.carousel-strip-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-strip {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 36px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  width: 100%;
+}
+
+.carousel-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual Showcase Card */
+.strip-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+  padding: 8px 14px;
+  border-radius: 28px;
+  background: transparent;
+  user-select: none;
+  outline: none;
+  white-space: nowrap;
+}
+
+.strip-card:hover, .strip-card.active {
+  opacity: 1;
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Circular Icon Badge Frames for Certificates */
+.thumb-frame {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: #181818;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.thumb-frame .thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.strip-card:hover .thumb-frame,
+.strip-card.active .thumb-frame {
+  transform: scale(1.08);
+}
+
+.strip-card:hover .thumb-img,
+.strip-card.active .thumb-img {
+  transform: scale(1.05);
+}
+
+/* Certificate Themes */
+.thumb-oracle {
+  border: 1.5px solid rgba(235, 78, 55, 0.55);
+  box-shadow: 0 0 12px rgba(235, 78, 55, 0.25);
+}
+
+.strip-card:hover .thumb-oracle,
+.strip-card.active .thumb-oracle {
+  border-color: #eb4e37;
+  box-shadow: 0 0 16px rgba(235, 78, 55, 0.5);
+}
+
+.thumb-infosys {
+  border: 1.5px solid rgba(0, 122, 255, 0.55);
+  box-shadow: 0 0 12px rgba(0, 122, 255, 0.25);
+}
+
+.strip-card:hover .thumb-infosys,
+.strip-card.active .thumb-infosys {
+  border-color: #007aff;
+  box-shadow: 0 0 16px rgba(0, 122, 255, 0.5);
+}
+
+/* Card 1: Blue Glow */
+.thumb-blue {
+  background: radial-gradient(circle at 35% 35%, #153352 0%, #081626 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+}
+
+/* Card 2: Gold Glow */
+.thumb-gold {
+  background: radial-gradient(circle at 35% 35%, #3d280b 0%, #1c1103 100%);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+}
+
+/* Card 3: Purple Glow */
+.thumb-purple {
+  background: radial-gradient(circle at 35% 35%, #37144e 0%, #170724 100%);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: #c084fc;
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.22);
+}
+
+/* Card 4: Green Glow */
+.thumb-green {
+  background: radial-gradient(circle at 35% 35%, #0d3823 0%, #04170d 100%);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #4ade80;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
+}
+
+.card-svg-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: #8E8A85;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.strip-card:hover .card-sub {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* ==================== 5. MODALS & DRAWERS ==================== */
+
+/* Shared Overlay System */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+  max-width: 90vw;
+  position: relative;
+  overflow: hidden;
+  transform: scale(0.96) translateY(12px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.open .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  z-index: 20;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: rotate(90deg);
+}
+
+.dialog-content-inner {
+  padding: 38px 42px;
+}
+
+.bio-pretitle {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.dialog-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.dialog-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4a4743;
+  margin-bottom: 24px;
+}
+
+/* Skills Modal Specific */
+.skills-dialog {
+  width: 620px;
+}
+
+.skills-category-group {
+  margin-bottom: 22px;
+}
+
+.category-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.1px;
+}
+
+.skills-tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b2b2b;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tag:hover {
+  background: var(--brand-black);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.modal-footer-cta {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  background: var(--brand-black);
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ==================== PINTEREST TIMELINE COMPONENT (pin.it/60j074OfK) ==================== */
+.journey-dialog {
+  width: 680px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+}
+
+.timeline-tab-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.timeline-tab-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #55524e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeline-tab-btn.active {
+  background: var(--brand-black);
+  color: #ffffff;
+  border-color: var(--brand-black);
+}
+
+/* Card housing the timeline matching Pinterest design */
+.pin-timeline-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 32px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  position: relative;
+  margin-bottom: 24px;
+}
+
+/* Right-aligned action buttons matching the Pinterest pin (⤢ and Sparkle) */
+.pin-timeline-actions {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 5;
+}
+
+.pin-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.pin-action-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  transform: scale(1.08);
+}
+
+/* The vertical flow of steps */
+.pin-timeline-flow {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-right: 50px;
+}
+
+.pin-timeline-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.pin-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Node + Connector rail */
+.pin-node-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32px;
+  min-width: 32px;
+  margin-right: 18px;
+  position: relative;
+}
+
+/* The Circular Node */
+.pin-node {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+/* Completed Node (Blue with white checkmark) */
+.pin-node.completed {
+  background: #2563eb;
+  color: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+}
+
+/* In-Progress Node (Outlined Indigo/Blue with clock) */
+.pin-node.in-progress {
+  background: #ffffff;
+  color: #6366f1;
+  border: 2px solid #6366f1;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.22);
+}
+
+/* Pending / Upcoming Node (Outlined Light Grey with clock) */
+.pin-node.pending {
+  background: #ffffff;
+  color: #94a3b8;
+  border: 2px solid #cbd5e1;
+}
+
+/* The vertical connector line */
+.pin-line {
+  position: absolute;
+  top: 30px;
+  bottom: -4px;
+  width: 2px;
+  z-index: 1;
+}
+
+.pin-line.completed-line {
+  background: linear-gradient(to bottom, #2563eb, #6366f1);
+}
+
+.pin-line.pending-line {
+  background: #e2e8f0;
+}
+
+/* Step Content Details */
+.pin-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+}
+
+.pin-timestamp {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  letter-spacing: 0.2px;
+  margin-bottom: 3px;
+}
+
+.pin-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+  margin-bottom: 4px;
+}
+
+.pin-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* Lateral Entry Status Badge Hover */
+.status-badge {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Contact Modal */
+.contact-dialog {
+  width: 580px;
+}
+
+.contact-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.contact-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fbfbfb;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.contact-card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.contact-card-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Projects Drawer */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 580px;
+  max-width: 92vw;
+  background: #ffffff;
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  padding: 40px;
+}
+
+.drawer-overlay.open .drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.drawer-kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.drawer-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.drawer-close-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: rotate(90deg);
+}
+
+.drawer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.project-card-item {
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 16px;
+  padding: 22px;
+  background: #fdfdfd;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.project-card-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.red-glow { background: #fee2e2; color: #b91c1c; }
+.blue-glow { background: #e0f2fe; color: #0369a1; }
+.gold-glow { background: #fef3c7; color: #b45309; }
+.purple-glow { background: #f3e8ff; color: #7e22ce; }
+.green-glow { background: #dcfce7; color: #15803d; }
+
+/* Certificate Viewer Modal */
+.cert-dialog {
+  width: 820px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+}
+
+.cert-modal-body {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cert-image-frame {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f8f8f8;
+}
+
+.cert-modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cert-modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cert-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.project-card-body h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.project-card-body p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #55524e;
+  margin-bottom: 14px;
+}
+
+.project-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.project-tech-tags span {
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #4a4743;
+}
+
+.project-cta-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease;
+}
+
+.project-cta-link:hover {
+  transform: translateX(3px);
+}
+
+/* Toast Notification */
+.toast-notification {
+  position: fixed;
+  bottom: 104px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #111111;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2000;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-notification.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== 6. KEYFRAME ANIMATIONS ==================== */
+
+/* Animation Step 1: Grey Watermark Name with Bouncy Effect */
+@keyframes bounceInGrey {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.02);
+  }
+  80% {
+    transform: translateY(-50%) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* Continuous Floating Drift for Giant Background Watermark */
+@keyframes watermarkFloat {
+  0% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-52%) translateX(12px);
+  }
+  100% {
+    transform: translateY(-48%) translateX(-8px);
+  }
+}
+
+/* Animation Step 2: Hero Visual / Portrait from Right End with Fade Effect */
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation Step 3: Main Name and Hero Content from Left/Bottom */
+@keyframes slideInFromBottomLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-30px, 30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* Animation Step 4: Top Navigation Fade Down */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation Step 4: Bottom Footer Strip Slide Up */
+@keyframes slideInBottomZone {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 7. RESPONSIVE DESIGN ==================== */
+@media (max-width: 1024px) {
+  .editorial-header {
+    padding: 0 32px;
+  }
+  .hero-stage {
+    padding: 0 32px;
+  }
+  .hero-content {
+    margin-left: 20px;
+    max-width: 420px;
+  }
+  .hero-visual {
+    width: 52vw;
+  }
+  .hero-watermark {
+    font-size: clamp(6rem, 14vw, 12rem);
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-y: auto;
+    height: auto;
+  }
+  .page-container {
+    height: auto;
+    min-height: 100vh;
+  }
+  .editorial-header {
+    padding: 0 20px;
+    height: 60px;
+  }
+  .top-nav-links {
+    gap: 16px;
+  }
+  .top-nav-item {
+    font-size: 12px;
+  }
+  .hero-stage {
+    flex-direction: column;
+    padding: 24px 20px 40px;
+    min-height: auto;
+    align-items: flex-start;
+  }
+  .hero-content {
+    margin-left: 0;
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .hero-title {
+    font-size: 3.2rem;
+  }
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 380px;
+    margin: 30px auto 0;
+  }
+  .portrait-img {
+    max-height: 380px;
+  }
+  .editorial-bottom-strip {
+    flex-direction: column;
+    height: auto;
+  }
+  .furthermore-btn {
+    padding: 16px 20px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    justify-content: center;
+  }
+  .carousel-strip {
+    padding: 16px 20px;
+    gap: 20px;
+  }
+}
